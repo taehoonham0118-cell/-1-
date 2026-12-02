@@ -56,6 +56,13 @@ control:                       # 기획서
   joint_hz: 1000
   wbc_hz: 500
   plan_hz: 50
+  arm_mode: position           # (week11) position = 암시 PD(빌드 그대로, 9주차까지 결과) | torque = motor + 외부 PD + 중력 FF (sim/w11/w11_common.py, 트윈 API torque 모드)
+                               #   같은 통일 게인이면 torque(q̇_des = 0) = position 재현(직선 추종 관절 오차 0.745° = 0.745°) → 기본은 position 유지, 실기 · B2 연계는 torque
+  sensor:                      # (week11) 「가짜 실측」 · 트윈 측정 모델 — 박종진 지연 · 양자화 모델 대기 중 임시값 (sysid/sysid_common.py SENSOR 와 같은 값)
+    delay_s: 0.002
+    enc_bits: 14               # 출력축 2π/2^14 = 0.022°
+    tau_sigma_Nm: 0.5          # 토크(= K_t · 전류) 측정 잡음 σ
+    source: "임시 가정 — 박종진 11주차 지연 실험(1 kHz · 500 · 100 Hz × 0 · 2 · 5 · 10 ms) 결과로 교체"
 
 regression:                    # 바뀌면 안 되는 숫자 (week10 기준, a2_doc 빌드 · mujoco 3.15.0)
   mass_total_kg: {value: 75.097, ref: 75.094, tol_pct: 5.0}     # 검증 ① (기준 = 공용 가정값 + CAD 질량, BOM 대기)
