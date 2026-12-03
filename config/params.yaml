@@ -2,7 +2,12 @@
 #   흐름: config/params.yaml → tools/rebuild_and_test.py → (박종진 build_v1.py, B1_A2_CASE) MJCF 재생성 → pytest tests/ → 결과 요약
 #   생성된 MJCF 는 손으로 고치지 않는다. 값을 바꾸면 source(출처)와 date 를 같이 고친다
 schema: b1-params-1.0
-updated: 2026-11-25
+updated: 2026-12-03
+freeze:                        # (week12) CDR 동결 — 이후 CDR 숫자는 이 설정 + cdr-b1 태그로만 낸다
+  tag: cdr-b1
+  date: 2026-12-03
+  model_source: "박종진 PJJ0337/-1- 6aead8b b1/models/v1 (build_v1.py, B1_A2_CASE=a2_doc) · b1.xml md5 b4a314ad5c · 75.097 kg"
+  decisions: "팀장 · A팀 결정(어깨 case · 짐 / 도달 제한 · 손목) 미수령 → 기본값으로 동결: a2_doc · 4dof · 3 kg · 제한 꺼짐. 결정이 나오면 해당 한 줄 + tools/rebuild_and_test.py"
 
 model:
   shoulder_case: a2_doc        # a2_doc(어깨 TQ, 팔꿈치 RI85) | cad_ri85(전 관절 RI85) — 팀장 확정 전 a2_doc (6주차 · 11/19 회신)
@@ -71,3 +76,6 @@ regression:                    # 바뀌면 안 되는 숫자 (week10 기준, a2_
   mirror_mm_max: 1.0                                            # 검증 ⑤
   need3kg_Nm: {shoulder_pitch: 48.69, shoulder_roll: 46.71, tol: 0.05}   # 8주차 파지 중 필요 토크 (팀장 승인 48.7)
   mmax_kg: {TQ: 11.04, RI85: 4.88, tol: 0.02}                     # 어깨 pitch 기준
+  # (week12 CDR 고정) 최악 자세 국소 최적화(sim/w12/w12_freeze.py) — 위 need3kg · mmax_kg 는 8주차 · 10주차 방법(표본 3,000) 회귀용으로 남김
+  need3kg_frozen_Nm: {shoulder_pitch: 48.85, shoulder_roll: 47.65, tol: 0.05}
+  mmax_frozen_kg: {TQ: 10.985, RI85: 4.854, tol: 0.02}           # 어깨 pitch 기준, 짐마다 최악 자세 재최적화

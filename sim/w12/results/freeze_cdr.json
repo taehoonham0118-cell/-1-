@@ -1,0 +1,151 @@
+{
+ "joints": {
+  "shoulder_pitch": {
+   "sample3": 48.69,
+   "need0": 30.02,
+   "need3": 48.85,
+   "q3_deg": [
+    -90.1,
+    -0.7,
+    -2.5,
+    0.1
+   ],
+   "rho3": 0.649,
+   "add": 2.16,
+   "diff_pct": 0.34
+  },
+  "shoulder_roll": {
+   "sample3": 46.71,
+   "need0": 29.42,
+   "need3": 47.65,
+   "q3_deg": [
+    -0.0,
+    85.9,
+    -59.4,
+    -3.3
+   ],
+   "rho3": 0.727,
+   "add": 4.19,
+   "diff_pct": 2.03
+  },
+  "shoulder_yaw": {
+   "sample3": 15.27,
+   "need0": 5.19,
+   "need3": 15.31,
+   "q3_deg": [
+    -90.0,
+    -10.8,
+    92.2,
+    -89.8
+   ],
+   "rho3": 0.362,
+   "add": 0.85,
+   "diff_pct": 0.29
+  },
+  "elbow": {
+   "sample3": 15.6,
+   "need0": 5.49,
+   "need3": 15.61,
+   "q3_deg": [
+    -97.8,
+    -2.2,
+    0.3,
+    -7.6
+   ],
+   "rho3": 0.644,
+   "add": 1.21,
+   "diff_pct": 0.06
+  }
+ },
+ "mmax": {
+  "TQ.shoulder_pitch": 10.985,
+  "TQ.shoulder_roll": 11.45,
+  "RI85.shoulder_pitch": 4.854,
+  "RI85.shoulder_roll": 5.114
+ },
+ "cases": {
+  "a2_doc": {
+   "shoulder_pitch": {
+    "act": "TQ",
+    "rated": 118.8,
+    "peak": 381.7,
+    "need3": 48.85,
+    "required": 58.62,
+    "margin": 143.2
+   },
+   "shoulder_roll": {
+    "act": "TQ",
+    "rated": 118.8,
+    "peak": 381.7,
+    "need3": 47.65,
+    "required": 57.18,
+    "margin": 149.3
+   },
+   "shoulder_yaw": {
+    "act": "TQ",
+    "rated": 118.8,
+    "peak": 381.7,
+    "need3": 15.31,
+    "required": 18.37,
+    "margin": 676.0
+   },
+   "elbow": {
+    "act": "RI85",
+    "rated": 72.6,
+    "peak": 181.5,
+    "need3": 15.61,
+    "required": 18.73,
+    "margin": 365.1
+   }
+  },
+  "cad_ri85": {
+   "shoulder_pitch": {
+    "act": "RI85",
+    "rated": 72.6,
+    "peak": 181.5,
+    "need3": 48.85,
+    "required": 58.62,
+    "margin": 48.6
+   },
+   "shoulder_roll": {
+    "act": "RI85",
+    "rated": 72.6,
+    "peak": 181.5,
+    "need3": 47.65,
+    "required": 57.18,
+    "margin": 52.4
+   },
+   "shoulder_yaw": {
+    "act": "RI85",
+    "rated": 72.6,
+    "peak": 181.5,
+    "need3": 15.31,
+    "required": 18.37,
+    "margin": 374.2
+   },
+   "elbow": {
+    "act": "RI85",
+    "rated": 72.6,
+    "peak": 181.5,
+    "need3": 15.61,
+    "required": 18.73,
+    "margin": 365.1
+   }
+  }
+ },
+ "hand": {
+  "tau_g": 27.86,
+  "payload": 18.84,
+  "rho": 0.649,
+  "lever": 0.64,
+  "y_off": 0.109,
+  "hand_payload": 18.84,
+  "add": 2.16,
+  "total": 48.85
+ },
+ "mass_k": {
+  "RI85": 1.417,
+  "TQ": 2.8
+ },
+ "mass_k_lin": 1.418
+}

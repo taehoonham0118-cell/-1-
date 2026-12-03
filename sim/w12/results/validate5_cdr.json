@@ -1,0 +1,13 @@
+{
+ "mass_kg": 75.09654,
+ "hold_err_deg": 2.0050774826478183e-16,
+ "grav3kg_ee_Nm": [
+  42.91,
+  38.89,
+  11.84,
+  11.78
+ ],
+ "self_contacts": 0,
+ "sweep_poses": 1886,
+ "mirror_mm": 0.0
+}

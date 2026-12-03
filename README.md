@@ -27,6 +27,7 @@
 | 9주 | – | 도메인 랜덤화 · 민감도(파라미터 17개 하나씩 ×1 · ×2 + 동시, Top 3 = 테이블 높이 · 손가락 μ · 물체 위치 편향, 경계 이론 일치), 동시 ×1 98 · ×2 72/100, Isaac Lab Event 매핑표, 시스템 식별 계획서, 박종진 BC × 랜덤화(18 → 4/50, BC Top 3 = 테이블 높이 · 지연 · 팔 질량) | [week09](logs/week09.md) | `week09` |
 | 10주 | – | 토크 결정 자료(여유율 = (정격 − 필요)/필요 ≥ 20 %, case 2 × 짐 0 ~ 3 kg 전부 통과 · 최소 RI85 49.1 %, m_max RI85 4.88 · TQ 11.04 kg, r_max 3 kg 제한 불필요), `config/params.yaml` 단일 원본 · 회귀 테스트 15 · 재빌드 파이프라인 | [week10](logs/week10.md) | `week10` |
 | 11주 | – | 토크 모드(motor + 외부 PD + 중력 FF, 1 kHz) vs position 비교(같은 게인이면 0.745° = 0.745°, q̇_des 넣으면 0.071°, 감쇠 상한 kd < 2M/Δt), 식별 리허설 `sysid/`(1축 J +0.4 %, 2관절 기저 22/26 · 2단계 식별 J_e +1.2 % · 여기 없음 −39 %), 식별 계획서 v0.3, 회귀 19/19 | [week11](logs/week11.md) | `week11` |
+| 12주 | **CDR (×2)** | 모델 동결 `cdr-b1`(최악 자세 국소 최적화: 3 kg pitch 48.85 · roll 47.65 N·m, 최소 여유 RI85 48.6 %, m_max RI85 4.85 kg, 팔 질량 +41.7 % 까지 여유), 회귀 20/20, ICD 최종 대조(일치 20 · 불일치 7 · 확인 필요 8), B1 리스크표 · MTR 일정 조건, CDR 슬라이드(자료 1 · 3 · 5) | [week12](logs/week12.md) | `week12` · `cdr-b1` |
 
 전체 누적표는 [`logs/contribution_log.md`](logs/contribution_log.md) 참고.
 
@@ -50,7 +51,8 @@
 │   ├── week08.md
 │   ├── week09.md
 │   ├── week10.md
-│   └── week11.md
+│   ├── week11.md
+│   └── week12.md
 ├── reports/                   ← 제출한 주간활동보고서(docx) 사본
 ├── notes/                     ← 학습 정리
 │   ├── 01_isaac_install.md    (Isaac Sim/Lab 설치, 노션 기준)
@@ -67,11 +69,13 @@
 │   ├── 12_wholebody_rrc_payload_comp.md (게인 통일 · 짐 질량 중력보상 · 전신 resolved-rate · 베이스 가감속 토크)
 │   ├── 13_contact_model_dataset_action.md (solref · solimp · 마찰 · 발산 원인, 데이터 형식, action 형식)
 │   ├── 14_domain_randomization_sensitivity_bc.md (도메인 랜덤화 · 민감도 · BC 공변량 이동 · Isaac Event · CDR 강건성 초안)
-│   └── 15_torque_mode_sysid.md (암시 vs 명시 PD · 감쇠 상한 · 식별 회귀 · 여기 궤적 · 조건수 · 11주차 구술)
+│   ├── 15_torque_mode_sysid.md (암시 vs 명시 PD · 감쇠 상한 · 식별 회귀 · 여기 궤적 · 조건수 · 11주차 구술)
+│   └── 16_cdr_freeze_icd.md (게이트 근거 · 최악 자세 최적화 · ICD · 12주차 구술)
 ├── config/                   ← params.yaml(단일 원본: case · 가정값 · 플래그 · 회귀 기준 · 토크 모드 · 센서) + params.py
 ├── tests/                    ← pytest 회귀(검증 5 · 토크 · 토크 모드), tools/rebuild_and_test.py 가 실행
 ├── sysid/                    ← week11: 식별 리허설(가짜 실측 · 1축 · 2관절), results/
 ├── sim/
+│   ├── w12/                   ← week12: CDR 동결(최악 자세 최적화 · BOM 질량 여유) · ICD 최종 대조 · 검증 5종 값, results/
 │   ├── w11/                   ← week11: 토크 모드 인터페이스(w11_common.TorqueCtl) · position vs torque 비교, results/
 │   ├── w10/                   ← week10: 토크 결정 자료 · m_max · r_max · 시나리오 스윕 · 파이프라인 시연, results/
 │   ├── w09/                   ← week09: randomize.py(랜덤화 · 민감도) · randomize_report.py · w09_clearance.py · bc_baseline.py(BC 평가 하네스), results/ (박종진 552614e scenarios/ 사용)

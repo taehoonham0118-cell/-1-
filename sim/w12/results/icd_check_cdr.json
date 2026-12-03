@@ -1,0 +1,290 @@
+{
+ "rows": [
+  {
+   "cat": "이름",
+   "item": "링크 이름 규칙",
+   "model": "15개",
+   "ref": "ICD 4 `{side}_{부위}_{운동}_link`",
+   "status": "일치",
+   "note": "보조 프레임 2개(odom · cad_frame)는 링크 아님(질량 0 · 0.001 kg 더미)"
+  },
+  {
+   "cat": "이름",
+   "item": "관절 이름 규칙",
+   "model": "11개 (팔 8 + 베이스 3)",
+   "ref": "ICD 4 `…_joint`, 베이스 planar 분해(C8)",
+   "status": "일치",
+   "note": ""
+  },
+  {
+   "cat": "질량",
+   "item": "left_shoulder_pitch_link",
+   "model": "4.396 kg",
+   "ref": "STEP 4.396 kg",
+   "status": "일치",
+   "note": "차 0.00 % · BOM 미수령"
+  },
+  {
+   "cat": "질량",
+   "item": "left_shoulder_roll_link",
+   "model": "4.170 kg",
+   "ref": "STEP 4.170 kg",
+   "status": "일치",
+   "note": "차 0.00 % · BOM 미수령"
+  },
+  {
+   "cat": "질량",
+   "item": "left_shoulder_yaw_link",
+   "model": "3.336 kg",
+   "ref": "STEP 3.336 kg",
+   "status": "일치",
+   "note": "차 0.00 % · BOM 미수령"
+  },
+  {
+   "cat": "질량",
+   "item": "left_elbow_link",
+   "model": "2.268 kg",
+   "ref": "STEP 2.268 kg",
+   "status": "일치",
+   "note": "차 0.00 % · BOM 미수령"
+  },
+  {
+   "cat": "질량",
+   "item": "right_shoulder_pitch_link",
+   "model": "4.396 kg",
+   "ref": "STEP 4.396 kg (왼팔 거울)",
+   "status": "일치",
+   "note": "차 0.00 % · BOM 미수령"
+  },
+  {
+   "cat": "질량",
+   "item": "right_shoulder_roll_link",
+   "model": "4.170 kg",
+   "ref": "STEP 4.170 kg (왼팔 거울)",
+   "status": "일치",
+   "note": "차 0.00 % · BOM 미수령"
+  },
+  {
+   "cat": "질량",
+   "item": "right_shoulder_yaw_link",
+   "model": "3.336 kg",
+   "ref": "STEP 3.336 kg (왼팔 거울)",
+   "status": "일치",
+   "note": "차 0.00 % · BOM 미수령"
+  },
+  {
+   "cat": "질량",
+   "item": "right_elbow_link",
+   "model": "2.268 kg",
+   "ref": "STEP 2.268 kg (왼팔 거울)",
+   "status": "일치",
+   "note": "차 0.00 % · BOM 미수령"
+  },
+  {
+   "cat": "질량",
+   "item": "torso_link",
+   "model": "12.063 kg",
+   "ref": "STEP RI85 고정측 4.063 kg + box 8 kg(C2 가정)",
+   "status": "A팀 확인 필요",
+   "note": "몸통 CAD 없음 — box 가정"
+  },
+  {
+   "cat": "질량",
+   "item": "base_link",
+   "model": "30.000 kg",
+   "ref": "하체 30 kg 가정(C1, 실측 보류)",
+   "status": "A팀 확인 필요",
+   "note": ""
+  },
+  {
+   "cat": "질량",
+   "item": "base_plate_link",
+   "model": "3.690 kg",
+   "ref": "상판 STEP 3.69 kg",
+   "status": "일치",
+   "note": ""
+  },
+  {
+   "cat": "질량",
+   "item": "left_gripper_link",
+   "model": "0.500 kg",
+   "ref": "그리퍼 0.5 kg box(S14, 사양 미수령)",
+   "status": "A팀 확인 필요",
+   "note": ""
+  },
+  {
+   "cat": "질량",
+   "item": "총질량",
+   "model": "75.097 kg",
+   "ref": "기획서 ≤ 80 kg",
+   "status": "일치",
+   "note": "하체 · 몸통 · 그리퍼 가정 포함"
+  },
+  {
+   "cat": "관절 원점",
+   "item": "left_shoulder_pitch_joint",
+   "model": "축 [0.0, 1.0, 0.0] · 원점 [0.0, 169.8, 1200.0] mm",
+   "ref": "RI85 제작건:1 출력 디스크 실측(STEP)",
+   "status": "일치",
+   "note": "축 각도차 0.00° · 축선 거리 0.0 mm"
+  },
+  {
+   "cat": "관절 원점",
+   "item": "left_shoulder_roll_joint",
+   "model": "축 [1.0, 0.0, 0.0] · 원점 [0.0, 277.7, 1180.0] mm",
+   "ref": "RI85 제작건:2 출력 디스크 실측(STEP)",
+   "status": "일치",
+   "note": "축 각도차 0.01° · 축선 거리 0.1 mm"
+  },
+  {
+   "cat": "관절 원점",
+   "item": "left_shoulder_yaw_joint",
+   "model": "축 [0.0, 0.0, 1.0] · 원점 [0.0, 277.7, 997.7] mm",
+   "ref": "RI85 제작건:3 출력 디스크 실측(STEP)",
+   "status": "불일치",
+   "note": "축 각도차 1.37° · 축선 거리 2.2 mm — 공칭(직교 · 거울) 채택, A1 편차 회신 대기(S9)"
+  },
+  {
+   "cat": "관절 원점",
+   "item": "left_elbow_joint",
+   "model": "축 [1.0, -0.0, 0.0] · 원점 [0.0, 277.7, 903.9] mm",
+   "ref": "RI85 제작건:4 출력 디스크 실측(STEP)",
+   "status": "불일치",
+   "note": "축 각도차 1.37° · 축선 거리 0.9 mm — 공칭(직교 · 거울) 채택, A1 편차 회신 대기(S9)"
+  },
+  {
+   "cat": "관절 원점",
+   "item": "right_shoulder_pitch_joint",
+   "model": "축 [0.0, 1.0, 0.0] · 원점 [0.0, -169.8, 1200.0] mm",
+   "ref": "RI85 제작건:6 출력 디스크 실측(STEP)",
+   "status": "일치",
+   "note": "축 각도차 0.00° · 축선 거리 0.0 mm"
+  },
+  {
+   "cat": "관절 원점",
+   "item": "right_shoulder_roll_joint",
+   "model": "축 [-1.0, 0.0, 0.0] · 원점 [0.0, -277.7, 1180.0] mm",
+   "ref": "RI85 제작건:5 출력 디스크 실측(STEP)",
+   "status": "일치",
+   "note": "축 각도차 0.01° · 축선 거리 0.1 mm"
+  },
+  {
+   "cat": "관절 원점",
+   "item": "right_shoulder_yaw_joint",
+   "model": "축 [0.0, 0.0, -1.0] · 원점 [0.0, -277.7, 997.7] mm",
+   "ref": "RI85 제작건:7 출력 디스크 실측(STEP)",
+   "status": "불일치",
+   "note": "축 각도차 1.37° · 축선 거리 7.5 mm — 공칭(직교 · 거울) 채택, A1 편차 회신 대기(S9)"
+  },
+  {
+   "cat": "관절 원점",
+   "item": "right_elbow_joint",
+   "model": "축 [1.0, 0.0, 0.0] · 원점 [0.0, -277.7, 903.9] mm",
+   "ref": "RI85 제작건:8 출력 디스크 실측(STEP)",
+   "status": "불일치",
+   "note": "축 각도차 1.37° · 축선 거리 7.4 mm — 공칭(직교 · 거울) 채택, A1 편차 회신 대기(S9)"
+  },
+  {
+   "cat": "좌표계",
+   "item": "base_link 축",
+   "model": "REP-103 (x 전방 · y 좌 · z 상)",
+   "ref": "ICD 3.1",
+   "status": "일치",
+   "note": ""
+  },
+  {
+   "cat": "좌표계",
+   "item": "CAD → base 전방 방향",
+   "model": "+z_CAD = 전방(cad_to_base 고정 변환 1개)",
+   "ref": "A1 정면 확정",
+   "status": "A팀 확인 필요",
+   "note": "S7 가정 — 바뀌면 cad_to_base.R 한 줄"
+  },
+  {
+   "cat": "좌표계",
+   "item": "영점 · 축 부호",
+   "model": "팔 내린 자세 + 팔꿈치 전방 굽힘, 안 A 거울",
+   "ref": "팀장 10/14 · 10/16 확정",
+   "status": "일치",
+   "note": "구동기 출력과 반대 4관절은 B2 드라이버에서 부호 반전"
+  },
+  {
+   "cat": "좌표계",
+   "item": "센서 프레임(IMU · 카메라)",
+   "model": "없음",
+   "ref": "ICD 4 센서 배치",
+   "status": "A팀 확인 필요",
+   "note": "위치 미수령"
+  },
+  {
+   "cat": "구동기",
+   "item": "shoulder_pitch",
+   "model": "TQ 정격 118.8 / 피크 381.7 N·m (case a2_doc)",
+   "ref": "STEP = RI85 × 8 · A2 사양서 10/19 판",
+   "status": "불일치",
+   "note": "A2 사양서 case(어깨 TQ) — STEP 은 RI85. 팀장 확정 대기, 두 case 모두 20 % 통과(동결 freeze_cdr.md)"
+  },
+  {
+   "cat": "구동기",
+   "item": "shoulder_roll",
+   "model": "TQ 정격 118.8 / 피크 381.7 N·m (case a2_doc)",
+   "ref": "STEP = RI85 × 8 · A2 사양서 10/19 판",
+   "status": "불일치",
+   "note": "A2 사양서 case(어깨 TQ) — STEP 은 RI85. 팀장 확정 대기, 두 case 모두 20 % 통과(동결 freeze_cdr.md)"
+  },
+  {
+   "cat": "구동기",
+   "item": "shoulder_yaw",
+   "model": "TQ 정격 118.8 / 피크 381.7 N·m (case a2_doc)",
+   "ref": "STEP = RI85 × 8 · A2 사양서 10/19 판",
+   "status": "불일치",
+   "note": "A2 사양서 case(어깨 TQ) — STEP 은 RI85. 팀장 확정 대기, 두 case 모두 20 % 통과(동결 freeze_cdr.md)"
+  },
+  {
+   "cat": "구동기",
+   "item": "elbow",
+   "model": "RI85 정격 72.6 / 피크 181.5 N·m (case a2_doc)",
+   "ref": "STEP = RI85 × 8 · A2 사양서 10/19 판",
+   "status": "일치",
+   "note": ""
+  },
+  {
+   "cat": "구동기",
+   "item": "armature",
+   "model": "0.219 (어깨) · 0.098 (팔꿈치) kg·m²",
+   "ref": "A2 로터 관성(기어열 미포함)",
+   "status": "A팀 확인 필요",
+   "note": "기어열 관성 → 식별 리허설 E6 으로 측정 예정"
+  },
+  {
+   "cat": "구동기",
+   "item": "마찰 · 감쇠",
+   "model": "frictionloss 0.0 · damping 0.5",
+   "ref": "실측(다이나모, S4)",
+   "status": "A팀 확인 필요",
+   "note": "sysid_plan v0.3 E5"
+  },
+  {
+   "cat": "통신",
+   "item": "관절 ↔ 드라이버 주소(CAN ID 등)",
+   "model": "모델에 없음(이름만)",
+   "ref": "A2 · B2 통신 규약",
+   "status": "A팀 확인 필요",
+   "note": "트윈 API 메시지 필드는 ICD 이름 사용(박종진 twin_interface)"
+  },
+  {
+   "cat": "통신",
+   "item": "제어 주기",
+   "model": "관절 1 kHz · WBC 500 Hz · 계획 50 Hz (params.yaml control)",
+   "ref": "기획서",
+   "status": "일치",
+   "note": "지연 한계 = 박종진 11주차 실험 대기"
+  }
+ ],
+ "count": {
+  "일치": 20,
+  "불일치": 7,
+  "A팀 확인 필요": 8
+ },
+ "total_mass": 75.09654
+}

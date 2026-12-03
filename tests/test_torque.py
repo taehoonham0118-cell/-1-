@@ -55,3 +55,19 @@ def test_reach_limit_flag(arm,par):
 def test_hand_check_slope(arm,par):
     i=int((np.abs(arm["TG"]+3*arm["SZ"])[:,0]).argmax())
     assert abs(arm["SZ"][i,0])/9.81==pytest.approx(0.638,abs=0.002)          # 기울기 6.26 N·m/kg = g × 0.638 m
+
+# (week12 CDR 동결) 최악 자세 국소 최적화 값 — sim/w12/w12_freeze.py 와 같은 방법
+def _worst(arm,i,mm):
+    from scipy.optimize import minimize
+    A=arm["A"]; f=np.abs(arm["TG"][:,i]+mm*arm["SZ"][:,i]); best=float(f.max())
+    for k in np.argsort(-f)[:8]:
+        r=minimize(lambda q:-abs(A.terms(q)[0][i]+mm*A.terms(q)[1][i]),arm["Q"][k],method="L-BFGS-B",bounds=list(zip(A.lo,A.hi)))
+        best=max(best,float(-r.fun))
+    return best
+def test_frozen_worst_need(arm,par):
+    R=par["regression"]["need3kg_frozen_Nm"]
+    for i,a in enumerate(ARM[:2]):
+        n=_worst(arm,i,3.0)+par["base_accel"]["add_at_worst_Nm"][a]
+        assert n==pytest.approx(R[a],abs=R["tol"])
+        assert n>=need(arm,par,3.0)[i]-1e-6                                   # 최적화 ≥ 표본 최대(정의상)
+        for case in ("a2_doc","cad_ri85"): assert PRM.margin(PRM.rated(par,a,case),n)>=par["torque_rule"]["min_margin"],(case,a)
