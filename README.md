@@ -28,6 +28,7 @@
 | 10주 | – | 토크 결정 자료(여유율 = (정격 − 필요)/필요 ≥ 20 %, case 2 × 짐 0 ~ 3 kg 전부 통과 · 최소 RI85 49.1 %, m_max RI85 4.88 · TQ 11.04 kg, r_max 3 kg 제한 불필요), `config/params.yaml` 단일 원본 · 회귀 테스트 15 · 재빌드 파이프라인 | [week10](logs/week10.md) | `week10` |
 | 11주 | – | 토크 모드(motor + 외부 PD + 중력 FF, 1 kHz) vs position 비교(같은 게인이면 0.745° = 0.745°, q̇_des 넣으면 0.071°, 감쇠 상한 kd < 2M/Δt), 식별 리허설 `sysid/`(1축 J +0.4 %, 2관절 기저 22/26 · 2단계 식별 J_e +1.2 % · 여기 없음 −39 %), 식별 계획서 v0.3, 회귀 19/19 | [week11](logs/week11.md) | `week11` |
 | 12주 | **CDR (×2)** | 모델 동결 `cdr-b1`(최악 자세 국소 최적화: 3 kg pitch 48.85 · roll 47.65 N·m, 최소 여유 RI85 48.6 %, m_max RI85 4.85 kg, 팔 질량 +41.7 % 까지 여유), 회귀 20/20, ICD 최종 대조(일치 20 · 불일치 7 · 확인 필요 8), B1 리스크표 · MTR 일정 조건, CDR 슬라이드(자료 1 · 3 · 5) | [week12](logs/week12.md) | `week12` · `cdr-b1` |
+| 13주 | – | 1 ~ 12주차 정리([docs/summary.md](docs/summary.md), 태그별 파일 대조 18/18), 재현 회귀 20/20, 1축 식별 × 지연 비교, 리스크 등급 기준 보완 | [week13](logs/week13.md) | `week13` |
 
 전체 누적표는 [`logs/contribution_log.md`](logs/contribution_log.md) 참고.
 
@@ -52,7 +53,8 @@
 │   ├── week09.md
 │   ├── week10.md
 │   ├── week11.md
-│   └── week12.md
+│   ├── week12.md
+│   └── week13.md
 ├── reports/                   ← 제출한 주간활동보고서(docx) 사본
 ├── notes/                     ← 학습 정리
 │   ├── 01_isaac_install.md    (Isaac Sim/Lab 설치, 노션 기준)
@@ -75,6 +77,7 @@
 ├── tests/                    ← pytest 회귀(검증 5 · 토크 · 토크 모드), tools/rebuild_and_test.py 가 실행
 ├── sysid/                    ← week11: 식별 리허설(가짜 실측 · 1축 · 2관절), results/
 ├── sim/
+│   ├── w13/                   ← week13: 1 ~ 12주차 정리 대조 · 1축 식별 × 지연, results/
 │   ├── w12/                   ← week12: CDR 동결(최악 자세 최적화 · BOM 질량 여유) · ICD 최종 대조 · 검증 5종 값, results/
 │   ├── w11/                   ← week11: 토크 모드 인터페이스(w11_common.TorqueCtl) · position vs torque 비교, results/
 │   ├── w10/                   ← week10: 토크 결정 자료 · m_max · r_max · 시나리오 스윕 · 파이프라인 시연, results/
@@ -93,6 +96,7 @@
 ├── assets/screenshots/weekNN/ ← 실행 확인 스크린샷 (주차별 폴더)
 └── docs/
     ├── GIT_RULES.md           ← 저장소 운영 규칙 (커밋·태그)
+    ├── summary.md             ← 1 ~ 12주차 정리표 (week13, 여기부터 읽으면 됨)
     ├── dataset_spec.md        ← B1 시연 데이터 형식 명세 v1.0 (week08)
     ├── isaaclab_event_mapping.md ← 랜덤화 → Isaac Lab EventTerm 매핑표 (week09)
     ├── sysid_plan.md          ← 실기 시스템 식별 계획서 v0.1 (week09)
